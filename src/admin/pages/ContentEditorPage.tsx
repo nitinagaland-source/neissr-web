@@ -1,3 +1,4 @@
+import FileUploader from '../components/FileUploader';
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
@@ -190,9 +191,9 @@ export default function ContentEditorPage() {
     try {
       if (isFirebaseConfigured) {
         const docRef = section === 'home' ? doc(db, 'pages', 'home') : doc(db, 'content', section);
-        await setDoc(docRef, data);
+        await setDoc(docRef, data, { merge: true });
       } else {
-        localStorage.setItem(`neissr_content_${section}`, JSON.stringify(data));
+        throw new Error('Firebase is not configured; live content cannot be saved.');
       }
       toast.success(`${meta.title} updated successfully.`);
     } catch (err) {
@@ -266,13 +267,7 @@ export default function ContentEditorPage() {
                 <HeroCarouselManager data={data} onChange={handleChange} />
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Campus Overview Image URL ("Rooted in Nagaland")</label>
-                  <input
-                    type="url"
-                    placeholder="https://..."
-                    value={data.aboutImageUrl || ''}
-                    onChange={(e) => handleChange('aboutImageUrl', e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-neutral-50 border border-neutral-200 rounded-lg"
-                  />
+                  <FileUploader label="Campus overview photograph" accept="image/jpeg,image/png,image/webp" maxSizeMB={10} storagePath="homepage" currentUrl={data.aboutImageUrl || ''} onUploadComplete={url=>handleChange('aboutImageUrl',url)} onRemove={()=>handleChange('aboutImageUrl','')} />
                 </div>
               </div>
 
@@ -357,13 +352,7 @@ export default function ContentEditorPage() {
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Image URL</label>
-                  <input
-                    type="url"
-                    placeholder="https://..."
-                    value={data.campusImage1 || ''}
-                    onChange={(e) => handleChange('campusImage1', e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-neutral-200 rounded-lg"
-                  />
+                  <FileUploader label="Campus photograph" accept="image/jpeg,image/png,image/webp" maxSizeMB={10} storagePath="homepage" currentUrl={data.campusImage1 || ''} onUploadComplete={url=>handleChange('campusImage1',url)} onRemove={()=>handleChange('campusImage1','')} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Caption Title</label>
@@ -386,13 +375,7 @@ export default function ContentEditorPage() {
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Image URL</label>
-                  <input
-                    type="url"
-                    placeholder="https://..."
-                    value={data.campusImage2 || ''}
-                    onChange={(e) => handleChange('campusImage2', e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-neutral-200 rounded-lg"
-                  />
+                  <FileUploader label="Campus photograph" accept="image/jpeg,image/png,image/webp" maxSizeMB={10} storagePath="homepage" currentUrl={data.campusImage2 || ''} onUploadComplete={url=>handleChange('campusImage2',url)} onRemove={()=>handleChange('campusImage2','')} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Caption Title</label>
@@ -415,13 +398,7 @@ export default function ContentEditorPage() {
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Image URL</label>
-                  <input
-                    type="url"
-                    placeholder="https://..."
-                    value={data.campusImage3 || ''}
-                    onChange={(e) => handleChange('campusImage3', e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-neutral-200 rounded-lg"
-                  />
+                  <FileUploader label="Campus photograph" accept="image/jpeg,image/png,image/webp" maxSizeMB={10} storagePath="homepage" currentUrl={data.campusImage3 || ''} onUploadComplete={url=>handleChange('campusImage3',url)} onRemove={()=>handleChange('campusImage3','')} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Caption Title</label>
@@ -444,13 +421,7 @@ export default function ContentEditorPage() {
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Image URL</label>
-                  <input
-                    type="url"
-                    placeholder="https://..."
-                    value={data.campusImage4 || ''}
-                    onChange={(e) => handleChange('campusImage4', e.target.value)}
-                    className="w-full px-3 py-1.5 text-xs bg-white border border-neutral-200 rounded-lg"
-                  />
+                  <FileUploader label="Campus photograph" accept="image/jpeg,image/png,image/webp" maxSizeMB={10} storagePath="homepage" currentUrl={data.campusImage4 || ''} onUploadComplete={url=>handleChange('campusImage4',url)} onRemove={()=>handleChange('campusImage4','')} />
                 </div>
                 <div className="space-y-1">
                   <label className="text-xs font-semibold text-neutral-700">Caption Title</label>
@@ -787,35 +758,10 @@ export default function ContentEditorPage() {
               />
             </div>
 
-            {/* Syllabus Download Links */}
-            <div className="mt-4 p-4 bg-blue-50 rounded-xl border-2 border-blue-200 space-y-3">
-              <h4 className="text-sm font-bold text-[#003DA5]">📄 Syllabus Download Links</h4>
-              <p className="text-[11px] text-blue-700">Paste Google Drive links for BSW and MSW syllabi. These appear as download buttons on the programme pages.</p>
-              <div className="space-y-2">
-                <div>
-                  <label className="text-xs font-semibold text-neutral-700 block mb-1">BSW Syllabus — Google Drive Link</label>
-                  <input
-                    type="url"
-                    placeholder="https://drive.google.com/file/d/..."
-                    value={data.bswSyllabusUrl || ''}
-                    onChange={(e) => handleChange('bswSyllabusUrl', e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-blue-200 rounded-lg focus:border-[#003DA5] outline-none"
-                  />
-                </div>
-                <div>
-                  <label className="text-xs font-semibold text-neutral-700 block mb-1">MSW Syllabus — Google Drive Link</label>
-                  <input
-                    type="url"
-                    placeholder="https://drive.google.com/file/d/..."
-                    value={data.mswSyllabusUrl || ''}
-                    onChange={(e) => handleChange('mswSyllabusUrl', e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-blue-200 rounded-lg focus:border-[#003DA5] outline-none"
-                  />
-                </div>
-              </div>
-              <p className="text-[10px] text-blue-600">
-                Google Drive → right-click PDF → Share → Anyone with the link → Copy link → paste above.
-              </p>
+            <div className="mt-4 p-4 bg-blue-50 rounded-xl border border-blue-200 space-y-3">
+              <h4 className="text-sm font-bold text-[#003DA5]">Syllabus uploads</h4>
+              <p className="text-xs text-neutral-600">Manage syllabus files in the dedicated programme editors. They are linked directly to the public programme pages.</p>
+              <div className="flex flex-wrap gap-3"><Link to="/admin/bsw" className="text-sm font-semibold text-[#003DA5] underline">BSW syllabus editor</Link><Link to="/admin/msw" className="text-sm font-semibold text-[#003DA5] underline">MSW syllabus editor</Link></div>
             </div>
 
             {/* Academic Manuals Manager */}

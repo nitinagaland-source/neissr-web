@@ -765,13 +765,7 @@ export default function HomePage() {
                       Size: {doc.fileSize || 'PDF'} | Date: {formatDate(doc.publishedAt)}
                     </div>
                   </div>
-                  <Link
-                    to="/documents"
-                    className="p-2.5 rounded-full bg-white border border-neutral-200 text-[#003DA5] hover:bg-[#003DA5] hover:text-white transition-colors"
-                    title="View Document"
-                  >
-                    <Download className="w-4 h-4" />
-                  </Link>
+                  <a href={doc.fileUrl || '/documents'} target={doc.fileUrl ? '_blank' : undefined} rel="noopener noreferrer" className="p-2.5 rounded-full bg-white border border-neutral-200 text-[#003DA5] hover:bg-[#003DA5] hover:text-white transition-colors" title="View Document"><Download className="w-4 h-4" /></a>
                 </div>
               ))}
             </div>

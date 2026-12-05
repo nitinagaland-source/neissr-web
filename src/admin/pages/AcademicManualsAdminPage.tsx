@@ -8,7 +8,7 @@ export default function AcademicManualsAdminPage() {
       <div className="pb-4 border-b border-neutral-200 mb-6">
         <h2 className="text-2xl font-bold text-neutral-900 font-serif">Academic Manuals Manager</h2>
         <p className="text-sm text-neutral-600 mt-2">
-          Add blocks for BSW, MSW manuals and syllabi. Upload via Google Drive link.
+          Add blocks for BSW, MSW manuals and syllabi. Upload directly from File Explorer, or keep existing links.
         </p>
         <a
           href="/academics/manuals"

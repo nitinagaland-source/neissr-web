@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
-import { uploadToCloudinary } from '../../lib/cloudinary';
+import { uploadToCloudinary, DOCUMENT_ACCEPT, IMAGE_ACCEPT, matchesAccept } from '../../lib/cloudinary';
 import { toast } from 'sonner';
 import {
   FileText, Upload, X, Save, Loader2, Plus, Trash2,
@@ -38,6 +38,7 @@ export default function BlockEditor({ collectionName, docId, defaultTitle }: Pro
   const [contactEmail, setContactEmail] = useState('');
   const [blocks, setBlocks]     = useState<Block[]>([]);
   const [uploading, setUploading] = useState<number | null>(null);
+  const [uploadProgress,setUploadProgress]=useState(0);
   const [linkInputs, setLinkInputs] = useState<Record<number, { name: string; url: string }>>({});
 
   useEffect(() => {
@@ -119,20 +120,21 @@ export default function BlockEditor({ collectionName, docId, defaultTitle }: Pro
     );
 
   const uploadImage = async (bi: number, file: File) => {
-    if (!file.type.startsWith('image/')) { toast.error('Images only.'); return; }
+    if (!matchesAccept(file, DOCUMENT_ACCEPT + ',' + IMAGE_ACCEPT)) { toast.error('Select a PDF, Office document or image.'); return; }
     if (file.size > 10 * 1024 * 1024) { toast.error('Max 10MB.'); return; }
+    setUploadProgress(0);
     setUploading(bi);
     try {
-      const url = await uploadToCloudinary(file, 'image');
+      const url = await uploadToCloudinary(file, 'auto', setUploadProgress);
       const size = file.size < 1048576
         ? `${(file.size / 1024).toFixed(1)} KB`
         : `${(file.size / 1048576).toFixed(1)} MB`;
       const next = blocks.map((b, i) =>
         i === bi ? { ...b, items: [...b.items, { name: file.name.replace(/\.[^/.]+$/, ''), url, size }] } : b
       );
-      setBlocks(next);
       await persist(next);
-      toast.success('Image uploaded and saved.');
+      setBlocks(next);
+      toast.success('File uploaded and saved.');
     } catch (e: any) { toast.error(e?.message || 'Upload failed.'); }
     finally { setUploading(null); }
   };
@@ -261,8 +263,8 @@ export default function BlockEditor({ collectionName, docId, defaultTitle }: Pro
                   <div className="pt-2 space-y-2">
                     <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-neutral-100 hover:bg-neutral-200 rounded-lg text-xs font-semibold text-neutral-700">
                       {uploading === bi ? <Loader2 className="w-3 h-3 animate-spin" /> : <Upload className="w-3 h-3" />}
-                      {uploading === bi ? 'Uploading...' : 'Upload Image'}
-                      <input type="file" accept="image/*" className="hidden" disabled={uploading === bi}
+                      {uploading === bi ? 'Uploading '+uploadProgress+'%' : 'Upload PDF / Document / Image'}
+                      <input type="file" accept={DOCUMENT_ACCEPT + "," + IMAGE_ACCEPT} className="hidden" disabled={uploading !== null}
                         onChange={(e) => { const f = e.target.files?.[0]; if (f) uploadImage(bi, f); e.target.value = ''; }} />
                     </label>
 

@@ -1,3 +1,4 @@
+import { DOCUMENT_ACCEPT, IMAGE_ACCEPT } from '../../lib/cloudinary';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
@@ -276,7 +277,7 @@ export default function DocumentEditPage() {
 
           <FileUploader
             label="Upload Document File (PDF Recommended)"
-            accept="application/pdf,image/jpeg,image/png"
+            accept={DOCUMENT_ACCEPT + "," + IMAGE_ACCEPT}
             maxSizeMB={100}
             storagePath={`/documents/${id || 'new'}/`}
             currentUrl={fileUrlValue}
@@ -285,7 +286,7 @@ export default function DocumentEditPage() {
               if (size) setValue('fileSize', size, { shouldDirty: true });
             }}
             onRemove={() => setValue('fileUrl', '', { shouldDirty: true, shouldValidate: true })}
-            hint="PDF files up to 100MB."
+            hint="Select a PDF or Office document directly from your computer."
           />
           {errors.fileUrl && (
             <p className="text-xs text-red-600 font-semibold">{errors.fileUrl.message}</p>

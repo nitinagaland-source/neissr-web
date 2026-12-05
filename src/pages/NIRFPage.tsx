@@ -1,3 +1,4 @@
+import PublishedCategoryDocuments from '../components/PublishedCategoryDocuments';
 import React from 'react';
 import { Download, Award, CheckCircle } from 'lucide-react';
 
@@ -31,6 +32,7 @@ export default function NIRFPage() {
             </p>
           </div>
 
+          <PublishedCategoryDocuments category="nirf">
           <div className="space-y-4">
             {nirfReports.map((rep, idx) => (
               <div key={idx} className="p-6 bg-[#FAF9F7] rounded-2xl border border-neutral-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -46,6 +48,7 @@ export default function NIRFPage() {
               </div>
             ))}
           </div>
+          </PublishedCategoryDocuments>
         </div>
       </section>
     </div>

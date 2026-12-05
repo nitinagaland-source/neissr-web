@@ -1,3 +1,4 @@
+import FileUploader from '../components/FileUploader';
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { useForm, Controller } from 'react-hook-form';
@@ -126,34 +127,6 @@ export default function FacultyEditPage() {
     }
   }, [id, isNew, reset, navigate]);
 
-  const handlePhotoFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (file.size > 10 * 1024 * 1024) {
-      toast.error('File too large. Maximum size is 10MB.');
-      return;
-    }
-    // If Firebase Storage is available, upload there
-    if (isFirebaseConfigured) {
-      try {
-        const { ref, uploadBytes, getDownloadURL } = await import('firebase/storage');
-        const { storage } = await import('../../lib/firebase');
-        const storageRef = ref(storage, `faculty/${id || 'new'}/${Date.now()}_${file.name}`);
-        toast.info('Uploading photo...');
-        const snapshot = await uploadBytes(storageRef, file);
-        const url = await getDownloadURL(snapshot.ref);
-        setValue('photoUrl', url, { shouldDirty: true });
-        toast.success('Photo uploaded successfully.');
-      } catch {
-        toast.error('Upload failed. Paste an image URL below instead.');
-      }
-    } else {
-      // In preview mode without Firebase, use a local object URL
-      const objectUrl = URL.createObjectURL(file);
-      setValue('photoUrl', objectUrl, { shouldDirty: true });
-      toast.success('Photo selected (will upload when Firebase is connected).');
-    }
-  };
 
   const onSubmit = async (data: FacultyFormData) => {
     setSaving(true);
@@ -360,53 +333,7 @@ export default function FacultyEditPage() {
           </h3>
 
           <div className="space-y-4">
-            {/* Photo Preview */}
-            {photoUrlValue && (
-              <div className="flex items-center gap-4">
-                <img
-                  src={photoUrlValue}
-                  alt="Faculty photo preview"
-                  className="w-20 h-20 rounded-full object-cover border-2 border-neutral-200"
-                />
-                <button
-                  type="button"
-                  onClick={() => setValue('photoUrl', '', { shouldDirty: true })}
-                  className="text-xs text-red-600 hover:text-red-700 font-semibold underline"
-                >
-                  Remove Photo
-                </button>
-              </div>
-            )}
-
-            {/* File Picker */}
-            <div>
-              <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                Upload from Computer
-              </label>
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                onChange={handlePhotoFileChange}
-                className="block w-full text-xs text-neutral-600 file:mr-3 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-[#003DA5] file:text-white hover:file:bg-[#002d7a] cursor-pointer"
-              />
-              <p className="text-[10px] text-neutral-400 mt-1">
-                1:1 Square headshot recommended. JPG, PNG or WebP — max 10MB.
-              </p>
-            </div>
-
-            {/* Manual URL fallback */}
-            <div>
-              <label className="block text-xs font-semibold text-neutral-700 mb-1">
-                Or paste an image URL
-              </label>
-              <input
-                type="url"
-                value={photoUrlValue || ''}
-                onChange={(e) => setValue('photoUrl', e.target.value, { shouldDirty: true })}
-                placeholder="https://example.com/photo.jpg"
-                className="w-full px-3 py-2 text-xs rounded-lg border border-neutral-300 focus:border-[#003DA5] focus:ring-2 focus:ring-[#003DA5]/20 focus:outline-none"
-              />
-            </div>
+            <FileUploader label="Faculty photograph" accept="image/jpeg,image/png,image/webp" maxSizeMB={10} storagePath="faculty" currentUrl={photoUrlValue} onUploadComplete={url=>setValue('photoUrl',url,{shouldDirty:true})} onRemove={()=>setValue('photoUrl','',{shouldDirty:true})} hint="Square photograph recommended." />
           </div>
         </div>
 

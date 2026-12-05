@@ -1,3 +1,4 @@
+import { DOCUMENT_ACCEPT, IMAGE_ACCEPT } from '../../lib/cloudinary';
 import React, { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { collection, getDocs, addDoc, deleteDoc, doc, serverTimestamp } from "firebase/firestore";
@@ -124,7 +125,7 @@ export default function GenericDocAdminPage({ title, subtitle, collectionName, a
             </div>
             <FileUploader
               label="Upload Document or Image *"
-              accept="application/pdf,image/jpeg,image/png,image/webp"
+              accept={DOCUMENT_ACCEPT + "," + IMAGE_ACCEPT}
               maxSizeMB={20}
               storagePath={collectionName}
               currentUrl={newFileUrl}

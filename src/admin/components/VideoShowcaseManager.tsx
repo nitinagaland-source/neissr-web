@@ -9,6 +9,7 @@ type Props = {
 
 export default function VideoShowcaseManager({ data, onChange }: Props) {
   const [uploading, setUploading] = useState<number | null>(null);
+  const [uploadProgress,setUploadProgress]=useState(0);
   const videos = Array.isArray(data.videoShowcase) ? data.videoShowcase : [];
 
   const update = (index: number, patch: Record<string, any>) => {
@@ -57,7 +58,8 @@ export default function VideoShowcaseManager({ data, onChange }: Props) {
 
     setUploading(index);
     try {
-      const url = await uploadToCloudinary(file, 'video');
+      setUploadProgress(0);
+      const url = await uploadToCloudinary(file, 'video', setUploadProgress);
       update(index, { sourceType: 'upload', videoUrl: url });
       toast.success('Video uploaded successfully.');
     } catch (err: any) {
@@ -196,7 +198,7 @@ export default function VideoShowcaseManager({ data, onChange }: Props) {
                     type="file"
                     accept="video/*"
                     className="hidden"
-                    disabled={uploading === index}
+                    disabled={uploading !== null}
                     onChange={(e) => {
                       const file = e.target.files?.[0];
                       if (file) upload(index, file);
@@ -204,10 +206,10 @@ export default function VideoShowcaseManager({ data, onChange }: Props) {
                     }}
                   />
                   <div className="text-sm font-bold text-neutral-800">
-                    {uploading === index ? 'Uploading video...' : 'Choose Video from File Explorer'}
+                    {uploading === index ? 'Uploading video... '+uploadProgress+'%' : 'Choose Video from File Explorer'}
                   </div>
                   <div className="text-[11px] text-neutral-500 mt-1">
-                    MP4/WebM recommended. Current direct upload limit is approximately 10 MB.
+                    MP4/WebM recommended. Configured video limit: 100 MB, subject to the storage account. Save after uploading.
                   </div>
                 </label>
 

@@ -1,3 +1,5 @@
+import FileUploader from '../components/FileUploader';
+import { DOCUMENT_ACCEPT } from '../../lib/cloudinary';
 import React, { useState, useEffect } from 'react';
 import { doc, getDoc, setDoc, serverTimestamp } from 'firebase/firestore';
 import { db } from '../../lib/firebase';
@@ -30,8 +32,9 @@ export default function BSWAdminPage() {
   const [data, setData] = useState<typeof DEFAULT>(DEFAULT);
 
   useEffect(() => {
-    getDoc(doc(db, 'site_content', 'bsw')).then((snap) => {
-      if (snap.exists()) setData({ ...DEFAULT, ...snap.data() as typeof DEFAULT });
+    Promise.all([getDoc(doc(db, 'site_content', 'bsw')), getDoc(doc(db, 'content', 'academics')).catch(()=>null)]).then(([snap,legacy]) => {
+      const current=snap.exists()?snap.data():{};
+      setData({ ...DEFAULT, ...current, syllabusUrl: current.syllabusUrl ?? legacy?.data()?.bswSyllabusUrl ?? '' } as typeof DEFAULT);
     }).catch(console.error).finally(() => setLoading(false));
   }, []);
 
@@ -152,10 +155,7 @@ export default function BSWAdminPage() {
       {/* Syllabus URL */}
       <div className="bg-blue-50 rounded-xl border-2 border-blue-200 p-5 space-y-2">
         <h3 className="font-bold text-[#003DA5] text-sm">📄 BSW Syllabus Download Link</h3>
-        <p className="text-[11px] text-blue-700">Google Drive → right-click PDF → Share → Anyone with the link → Copy link → paste below.</p>
-        <input type="url" value={data.syllabusUrl} onChange={(e) => set('syllabusUrl', e.target.value)}
-          placeholder="https://drive.google.com/file/d/..."
-          className="w-full px-3 py-2 border border-blue-200 rounded-lg text-sm focus:border-[#003DA5] outline-none bg-white" />
+        <FileUploader label="BSW syllabus file" accept={DOCUMENT_ACCEPT} maxSizeMB={10} storagePath="syllabi" currentUrl={data.syllabusUrl} onUploadComplete={url=>set('syllabusUrl',url)} onRemove={()=>set('syllabusUrl','')} />
       </div>
 
       {/* Save */}

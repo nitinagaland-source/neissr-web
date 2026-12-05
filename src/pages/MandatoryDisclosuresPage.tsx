@@ -1,3 +1,4 @@
+import PublishedCategoryDocuments from '../components/PublishedCategoryDocuments';
 import React from 'react';
 import { Download, ShieldCheck, CheckCircle } from 'lucide-react';
 
@@ -33,6 +34,7 @@ export default function MandatoryDisclosuresPage() {
             </p>
           </div>
 
+          <PublishedCategoryDocuments category="mandatory-disclosures">
           <div className="space-y-4">
             {disclosures.map((disc, idx) => (
               <div key={idx} className="p-6 bg-[#FAF9F7] rounded-2xl border border-neutral-200 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -46,6 +48,7 @@ export default function MandatoryDisclosuresPage() {
               </div>
             ))}
           </div>
+          </PublishedCategoryDocuments>
         </div>
       </section>
     </div>

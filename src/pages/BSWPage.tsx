@@ -36,8 +36,10 @@ export default function BSWPage() {
     queryFn: async () => {
       if (!isFirebaseConfigured) return DEFAULT;
       const snap = await getDoc(doc(db, 'site_content', 'bsw'));
-      if (snap.exists()) return { ...DEFAULT, ...snap.data() };
-      return DEFAULT;
+      const current=snap.exists()?snap.data():{};
+      if (current.syllabusUrl !== undefined) return { ...DEFAULT, ...current };
+      const legacy=await getDoc(doc(db,'content','academics')).catch(()=>null);
+      return { ...DEFAULT, ...current, syllabusUrl:legacy?.data()?.bswSyllabusUrl ?? '' };
     },
   });
 

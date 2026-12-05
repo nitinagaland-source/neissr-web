@@ -1,3 +1,4 @@
+import PublishedCategoryDocuments from '../components/PublishedCategoryDocuments';
 import React from 'react';
 import { Award, CheckCircle, Download } from 'lucide-react';
 
@@ -37,10 +38,7 @@ export default function NAACPage() {
             </p>
           </div>
 
-          <div className="pt-4 border-t border-neutral-200 flex flex-wrap gap-4">
-            <span className="inline-flex items-center gap-2 bg-neutral-200 text-neutral-500 px-6 py-3 rounded-full text-xs font-bold cursor-not-allowed"><Download className="w-4 h-4" /> Document Coming Soon</span>
-            <span className="inline-flex items-center gap-2 bg-neutral-200 text-neutral-500 px-6 py-3 rounded-full text-xs font-bold cursor-not-allowed"><Download className="w-4 h-4" /> Document Coming Soon</span>
-          </div>
+          <div className="pt-4 border-t border-neutral-200"><PublishedCategoryDocuments category="naac"><p className="text-sm text-neutral-500">No published accreditation documents yet.</p></PublishedCategoryDocuments></div>
         </div>
       </section>
     </div>
