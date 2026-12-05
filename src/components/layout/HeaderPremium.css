@@ -1,0 +1,105 @@
+/* NEISSR header only: layout, color and motion are scoped to this component. */
+.neissr-header {
+  --neissr-ink: #101c34;
+  --neissr-navy: #203b63;
+  --neissr-red: #b91436;
+  --neissr-muted: #53647c;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(16,28,52,.08);
+  transition: box-shadow .22s ease;
+}
+.neissr-header-scrolled { box-shadow: 0 8px 24px rgba(16,28,52,.15); }
+.neissr-header *, .neissr-header *::before, .neissr-header *::after { box-sizing: border-box; }
+.neissr-header a { text-decoration: none; }
+.neissr-header button { cursor: pointer; }
+.neissr-header a:focus-visible, .neissr-header button:focus-visible { outline: 2px solid #b91436; outline-offset: 3px; border-radius: 4px; }
+.neissr-shell { max-width: 1440px; width: 100%; padding-inline: clamp(20px,3.333vw,48px); margin-inline: auto; }
+.neissr-utility { background: #101c34; color: #e0e6ef; font-size: 11.5px; line-height: 1.45; }
+.neissr-utility-inner { min-height: 30px; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 5px; }
+.neissr-helpline, .neissr-utility-right, .neissr-email, .neissr-socials { display: flex; align-items: center; gap: 8px; }
+.neissr-helpline { font-weight: 500; }
+.neissr-helpline svg, .neissr-email svg { flex: none; }
+.neissr-utility-right { gap: 18px; flex-shrink: 0; }
+.neissr-socials { border-left: 1px solid rgba(255,255,255,.19); padding-left: 16px; gap: 16px; }
+.neissr-utility a { color: inherit; transition: color .18s ease; }
+.neissr-utility a:hover { color: #fff; }
+.neissr-brandbar { background: #fff; color: var(--neissr-ink); }
+.neissr-brand-grid { display: grid; grid-template-columns: 38.5% 46% 15.5%; align-items: center; min-height: 115px; padding-block: 16px; }
+.neissr-brand { display: flex; align-items: center; gap: clamp(12px,1.1vw,17px); padding-right: clamp(12px,1.5vw,24px); min-width: 0; color: var(--neissr-ink); }
+.neissr-logo { width: clamp(64px,5.2vw,76px); height: clamp(64px,5.2vw,76px); flex: none; border: 1px solid #dee4ed; border-radius: 50%; object-fit: cover; background: #fff; box-shadow: 0 2px 8px rgba(16,28,52,.055); transition: transform .22s ease; }
+.neissr-brand:hover .neissr-logo { transform: scale(1.035); }
+.neissr-brand-text { min-width: 0; }
+.neissr-name { font-family: Georgia, 'Times New Roman', serif; font-size: clamp(27px,2.15vw,32px); line-height: 1.03; font-weight: 700; letter-spacing: -.6px; color: var(--neissr-ink); }
+.neissr-full-name { margin: 5px 0 0; color: #34435b; font-size: clamp(10px,.84vw,12px); line-height: 1.35; font-weight: 600; }
+.neissr-motto { margin: 6px 0 0; color: #64748b; font-size: clamp(8px,.69vw,10px); line-height: 1.3; text-transform: uppercase; letter-spacing: .14em; font-weight: 600; }
+.neissr-institute { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; min-width: 0; min-height: 63px; padding: 0 clamp(12px,1.7vw,26px); border-inline: 1px solid #e4e8ef; text-align: center; }
+.neissr-institute p { margin: 0; font-family: Georgia, 'Times New Roman', serif; font-size: clamp(14px,1.26vw,18px); line-height: 1.3; font-weight: 600; color: #172b49; }
+.neissr-quick-links { display: flex; justify-content: center; align-items: center; flex-wrap: wrap; column-gap: clamp(16px,2.2vw,32px); row-gap: 6px; }
+.neissr-quick-links a { position: relative; font-size: clamp(10px,.84vw,12px); line-height: 1.5; color: var(--neissr-muted); font-weight: 650; letter-spacing: .055em; text-transform: uppercase; white-space: nowrap; transition: color .18s ease; }
+.neissr-quick-links a + a::before { content: ''; position: absolute; top: 50%; left: calc(clamp(16px,2.2vw,32px) / -2 - 1px); height: 3px; width: 3px; border-radius: 50%; background: #bcc6d4; }
+.neissr-quick-links a:hover { color: var(--neissr-red); }
+.neissr-admission-slot { display: flex; justify-content: flex-end; align-items: center; padding-left: clamp(12px,1.7vw,25px); }
+.neissr-admissions { display: inline-flex; justify-content: center; align-items: center; gap: 8px; min-height: 45px; width: 100%; max-width: 182px; padding: 11px 13px; border-radius: 7px; background: var(--neissr-red); color: #fff; font-size: clamp(12px,.98vw,14px); line-height: 1.3; font-weight: 650; white-space: nowrap; box-shadow: 0 3px 9px rgba(185,20,54,.14); transition: background .2s ease, box-shadow .2s ease, transform .2s ease; }
+.neissr-admissions svg { flex: none; transition: transform .2s ease; }
+.neissr-admissions:hover { background: #a50f2d; color: #fff; transform: translateY(-1px); box-shadow: 0 5px 13px rgba(185,20,54,.23); }
+.neissr-admissions:hover svg { transform: translateX(3px); }
+.neissr-navigation { background: linear-gradient(105deg,#101c34 0%,#182e4f 55%,#203b63 100%); }
+.neissr-desktop-nav { display: flex; align-items: stretch; justify-content: space-between; gap: clamp(2px,.7vw,10px); min-height: 55px; }
+.neissr-nav-item { display: flex; align-items: stretch; position: relative; flex: 0 0 auto; }
+.neissr-nav-link { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 0 clamp(3px,.7vw,10px); min-height: 55px; background: transparent; border: 0; font-size: clamp(12px,.99vw,14px); font-weight: 500; color: #fff; line-height: 1.3; white-space: nowrap; transition: color .18s ease, background .18s ease; }
+.neissr-nav-link::after { content: ''; position: absolute; height: 2px; border-radius: 2px; inset-inline: 9px; bottom: 0; background: #e44b65; transform: scaleX(0); transform-origin: center; transition: transform .22s ease; }
+.neissr-nav-link:hover, .neissr-nav-link[aria-expanded='true'] { background: rgba(255,255,255,.055); color: #fff; }
+.neissr-nav-link:hover::after, .neissr-nav-link:focus-visible::after, .neissr-nav-link[aria-expanded='true']::after { transform: scaleX(1); }
+.neissr-chevron { width: 13px; height: 13px; color: #c3cfe1; flex: none; transition: transform .2s ease; }
+.neissr-nav-link[aria-expanded='true'] .neissr-chevron { transform: rotate(180deg); }
+.neissr-dropdown { position: absolute; top: 100%; left: 0; z-index: 60; width: 280px; max-height: min(430px,calc(100vh - 210px)); overflow-y: auto; overscroll-behavior: contain; border: 1px solid #e4e8ef; border-top: 2px solid var(--neissr-red); border-radius: 0 0 12px 12px; padding: 8px; background: #fff; box-shadow: 0 14px 38px rgba(16,28,52,.18); animation: neissr-drop-in .18s ease-out both; }
+.neissr-dropdown-wide { width: 330px; }
+.neissr-dropdown-right { right: 0; left: auto; width: 240px; }
+.neissr-dropdown-link { display: block; border-radius: 6px; padding: 9px 11px; font-size: 13px; line-height: 1.45; color: #263b57; transition: color .18s ease, background .18s ease; }
+.neissr-dropdown-link:hover, .neissr-dropdown-link:focus-visible { color: #a50f2d; background: #f2f5fa; }
+.neissr-dropdown-label { padding: 8px 11px 5px; color: #68788e; text-transform: uppercase; letter-spacing: .075em; font-size: 10px; font-weight: 700; }
+.neissr-dropdown-divider { height: 1px; background: #e4e8ef; margin: 5px 6px; }
+@keyframes neissr-drop-in { from { opacity: 0; transform: translateY(-3px); } to { opacity: 1; transform: translateY(0); } }
+.neissr-mobile-toggle, .neissr-mobile-panel { display: none; }
+@media (max-width: 1199px) {
+  .neissr-shell { padding-inline: clamp(16px,3vw,32px); }
+  .neissr-brand-grid { grid-template-columns: minmax(0,1fr) auto auto; gap: 16px; min-height: 92px; padding-block: 13px; }
+  .neissr-brand { padding-right: 0; }
+  .neissr-institute, .neissr-navigation { display: none; }
+  .neissr-admission-slot { padding: 0; }
+  .neissr-admissions { width: auto; }
+  .neissr-mobile-toggle { display: inline-flex; justify-content: center; align-items: center; color: var(--neissr-ink); border: 1px solid #dfe5ee; background: #f5f7fa; border-radius: 8px; height: 44px; width: 44px; }
+  .neissr-mobile-panel { display: flex; flex-direction: column; position: fixed; z-index: 70; inset: 0; overflow-y: auto; overscroll-behavior: contain; background: #fff; color: var(--neissr-ink); padding: 24px clamp(20px,5vw,52px) max(28px,env(safe-area-inset-bottom)); animation: neissr-drop-in .2s ease-out; }
+  .neissr-mobile-title { font: bold 23px Georgia, 'Times New Roman', serif; color: var(--neissr-ink); }
+  .neissr-mobile-institute { margin-top: 18px; border-radius: 10px; background: #f3f6fa; padding: 14px; text-align: center; color: var(--neissr-ink); }
+  .neissr-mobile-institute p { margin: 0 0 10px; font: 600 16px/1.4 Georgia, 'Times New Roman', serif; }
+  .neissr-mobile-quick { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px 18px; }
+  .neissr-mobile-quick a { color: var(--neissr-muted); font-size: 11px; font-weight: 650; text-transform: uppercase; }
+  .neissr-mobile-admissions { max-width: none; width: 100%; }
+}
+@media (max-width: 600px) {
+  .neissr-utility-inner { min-height: 34px; gap: 6px; }
+  .neissr-utility { font-size: 10px; }
+  .neissr-helpline { gap: 5px; }
+  .neissr-utility-right { gap: 8px; }
+  .neissr-email span, .neissr-socials { display: none; }
+  .neissr-brand-grid { grid-template-columns: minmax(0,1fr) auto; gap: 10px; min-height: 83px; padding-block: 11px; }
+  .neissr-brand { gap: 9px; }
+  .neissr-logo { width: 52px; height: 52px; }
+  .neissr-name { font-size: 25px; }
+  .neissr-full-name { font-size: 10px; line-height: 1.25; margin-top: 3px; }
+  .neissr-motto { font-size: 8px; margin-top: 4px; letter-spacing: .075em; }
+  .neissr-admission-slot { display: none; }
+  .neissr-mobile-toggle { width: 40px; height: 40px; }
+  .neissr-mobile-admissions { min-height: 48px; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .neissr-header, .neissr-header *, .neissr-header *::before, .neissr-header *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+.neissr-mobile-socials { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 14px 0 0; }
+.neissr-mobile-socials a { display: grid; place-items: center; height: 36px; width: 36px; border-radius: 8px; color: var(--neissr-ink); background: #f3f6fa; }
