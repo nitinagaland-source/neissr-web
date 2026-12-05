@@ -1,3 +1,4 @@
+import VideoWithPoster from '../../components/VideoWithPoster';
 import React, { useState } from 'react';
 import { toast } from 'sonner';
 import { uploadToCloudinary } from '../../lib/cloudinary';
@@ -214,7 +215,7 @@ export default function VideoShowcaseManager({ data, onChange }: Props) {
                 </label>
 
                 {video.videoUrl && (
-                  <video src={video.videoUrl} controls className="w-full max-h-48 rounded-lg bg-black object-cover" />
+                  <VideoWithPoster src={video.videoUrl} controls className="w-full max-h-48 rounded-lg bg-black object-cover" />
                 )}
               </div>
             )}

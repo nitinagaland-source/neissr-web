@@ -1,3 +1,4 @@
+import VideoWithPoster from '../VideoWithPoster';
 import React from 'react';
 import { Instagram } from 'lucide-react';
 
@@ -61,7 +62,7 @@ function VideoCard({
               allowFullScreen
             />
           ) : video.videoUrl ? (
-            <video
+            <VideoWithPoster
               src={video.videoUrl}
               controls
               playsInline
