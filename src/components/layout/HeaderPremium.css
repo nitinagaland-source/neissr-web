@@ -103,3 +103,72 @@
 
 .neissr-mobile-socials { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 14px 0 0; }
 .neissr-mobile-socials a { display: grid; place-items: center; height: 36px; width: 36px; border-radius: 8px; color: var(--neissr-ink); background: #f3f6fa; }
+
+
+/* NEISSR Premium Colour Flow V3 */
+
+.neissr-header {
+    --neissr-ink: #003366;
+    --neissr-muted: #003366;
+}
+
+.neissr-brandbar,
+.neissr-brand,
+.neissr-name,
+.neissr-full-name,
+.neissr-motto,
+.neissr-institute p,
+.neissr-quick-links a,
+.neissr-mobile-quick a,
+.neissr-mobile-institute p,
+.neissr-mobile-title,
+.neissr-dropdown-link,
+.neissr-dropdown-label {
+    color: #003366;
+}
+
+.neissr-name {
+    font-weight: 700;
+}
+
+.neissr-full-name,
+.neissr-motto {
+    font-weight: 600;
+}
+
+.neissr-quick-links a:hover {
+    color: #B91436;
+}
+
+.neissr-dropdown-link:hover {
+    color: #003366;
+    background: #edf3fa;
+}
+
+.neissr-navigation {
+    background: linear-gradient(
+        110deg,
+        #09172E,
+        #13345D,
+        #285589,
+        #172E53,
+        #09172E
+    );
+    background-size: 300% 300%;
+    animation: neissrPremiumFlowV3 12s ease-in-out infinite;
+}
+
+@keyframes neissrPremiumFlowV3 {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .neissr-navigation {
+        animation: none !important;
+    }
+}
