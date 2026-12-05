@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { doc, getDoc } from 'firebase/firestore';
@@ -13,12 +14,12 @@ export default function MessagesPage() {
     },
   });
 
-  const bishopName = messagesContent?.bishopName || 'Most Rev. Dr. James Thoppil';
-  const bishopTitle = messagesContent?.bishopTitle || 'Bishop of Kohima & Chairman, NEISSR';
+  const bishopName = messagesContent?.patronName || messagesContent?.bishopName || 'Most Rev. Dr. James Thoppil';
+  const bishopTitle = messagesContent?.patronDesignation || messagesContent?.bishopTitle || 'Bishop of Kohima & Chairman, NEISSR';
   const bishopMessage = messagesContent?.bishopMessage || 'Education is the most powerful weapon which you can use to change the world. At NEISSR, we do not merely impart academic knowledge; we instill values of peace, service, and moral courage. North East India requires young leaders who understand community dynamics and are willing to build bridges across divides.';
 
-  const principalName = messagesContent?.principalName || 'Dr. Fr. C.P. Anto';
-  const principalTitle = messagesContent?.principalTitle || 'Founder & Principal, NEISSR';
+  const principalName = messagesContent?.directorName || messagesContent?.principalName || 'Dr. Fr. C.P. Anto';
+  const principalTitle = messagesContent?.directorDesignation || messagesContent?.principalTitle || 'Founder & Principal, NEISSR';
   const principalMessage = messagesContent?.principalMessage || 'Welcome to NEISSR! Since our inception in 2014, our goal has been to redefine social work education by placing peacebuilding and community action at its core. Our trainees learn through immersion in village camps, agency internships, and rigorous academic inquiry. I invite you to join us on this transformative journey.';
 
   return (
@@ -44,9 +45,9 @@ export default function MessagesPage() {
               <p className="text-xs text-[#C8102E] font-semibold uppercase">{bishopTitle}</p>
             </div>
           </div>
-          <p className="text-neutral-700 text-sm md:text-base leading-relaxed italic">
+          {messagesContent?.patronMessageHtml ? <div className="prose max-w-none text-neutral-700 text-sm md:text-base" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(messagesContent.patronMessageHtml) }} /> : <p className="text-neutral-700 text-sm md:text-base leading-relaxed italic">
             &quot;{bishopMessage}&quot;
-          </p>
+          </p>}
         </div>
 
         {/* Principal Message */}
@@ -60,9 +61,9 @@ export default function MessagesPage() {
               <p className="text-xs text-[#003DA5] font-semibold uppercase">{principalTitle}</p>
             </div>
           </div>
-          <p className="text-neutral-700 text-sm md:text-base leading-relaxed italic">
+          {messagesContent?.directorMessageHtml ? <div className="prose max-w-none text-neutral-700 text-sm md:text-base" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(messagesContent.directorMessageHtml) }} /> : <p className="text-neutral-700 text-sm md:text-base leading-relaxed italic">
             &quot;{principalMessage}&quot;
-          </p>
+          </p>}
         </div>
       </section>
     </div>

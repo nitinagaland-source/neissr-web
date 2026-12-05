@@ -1,3 +1,4 @@
+import PublishedCategoryDocuments from '../components/PublishedCategoryDocuments';
 import React from 'react';
 import { Download, BookOpen } from 'lucide-react';
 
@@ -34,16 +35,17 @@ export default function MagazinePage() {
               </p>
               <div className="pt-2">
                 <a
-                  href="/documents"
+                  href="/documents?category=magazines"
                   className="inline-flex items-center gap-2 bg-[#C8102E] text-white px-6 py-3 rounded-full font-bold text-xs hover:bg-[#9A0C24]"
                 >
-                  <Download className="w-4 h-4" /> Download PDF Magazine (8.5 MB)
+                  <Download className="w-4 h-4" /> Browse magazine documents
                 </a>
               </div>
             </div>
           </div>
         </div>
       </section>
+      <section className="max-w-[1440px] mx-auto px-4 md:px-8"><PublishedCategoryDocuments category="magazines"><p className="text-sm text-neutral-500">No additional publications are available yet.</p></PublishedCategoryDocuments></section>
     </div>
   );
 }

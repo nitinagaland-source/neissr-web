@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
@@ -20,8 +21,8 @@ export default function AboutPage() {
   const subheading = aboutContent?.aboutSubheading || "Nagaland's first dedicated Social Work institution, fostering research, peacebuilding, and professional social action since 2014.";
   const historyP1 = aboutContent?.historyP1 || "The North East Institute of Social Sciences and Research (NEISSR) was established in 2014 as a premier postgraduate institution affiliated to Nagaland University. Managed under the aegis of the Catholic Diocese of Kohima, NEISSR was founded to fulfill a critical void in specialized professional social work education and conflict resolution in North East India.";
   const historyP2 = aboutContent?.historyP2 || "In 2022, the institution expanded into its state-of-the-art Peace Centre campus at 7th Mile, Chümoukedima, Nagaland. In the same year, NEISSR launched its undergraduate Bachelor of Social Work (BSW) programme, offering an integrated 3-year academic pathway alongside its renowned MSW specialisations.";
-  const vision = aboutContent?.vision || "To build a just, peaceful, and inclusive society through quality social work education, research, and transformative action in North East India.";
-  const mission = aboutContent?.mission || "To nurture ethical social work professionals equipped with critical analysis, field exposure, peacebuilding skills, and community commitment.";
+  const vision = aboutContent?.visionStatement || aboutContent?.vision || "To build a just, peaceful, and inclusive society through quality social work education, research, and transformative action in North East India.";
+  const mission = aboutContent?.missionStatement || aboutContent?.mission || "To nurture ethical social work professionals equipped with critical analysis, field exposure, peacebuilding skills, and community commitment.";
   return (
     <div className="py-12 bg-[#FAF9F7] space-y-16">
       {/* Banner */}
@@ -50,12 +51,12 @@ export default function AboutPage() {
               <h2 className="font-serif text-3xl font-bold text-neutral-900 border-l-4 border-[#C8102E] pl-4">
                 Institutional History & Heritage
               </h2>
-              <p className="text-neutral-700 leading-relaxed text-base">
+              {aboutContent?.historyHtml ? <div className="prose max-w-none text-neutral-700" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(aboutContent.historyHtml) }} /> : <> <p className="text-neutral-700 leading-relaxed text-base">
                 {historyP1}
               </p>
               <p className="text-neutral-700 leading-relaxed text-base">
                 {historyP2}
-              </p>
+              </p></>}
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-4">

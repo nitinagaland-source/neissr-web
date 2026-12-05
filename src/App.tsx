@@ -1,3 +1,7 @@
+import IQACAdminPage from './admin/pages/IQACAdminPage';
+import StudentServicesAdminPage from './admin/pages/StudentServicesAdminPage';
+import StudentServicesPage from './pages/StudentServicesPage';
+import StudentCouncilAdminPage from './admin/pages/StudentCouncilAdminPage';
 import React, { useEffect } from 'react';
 import { BrowserRouter, Routes, Route, useLocation, Outlet } from 'react-router-dom';
 import { Toaster } from 'sonner';
@@ -180,8 +184,10 @@ export default function App() {
             <Route path="lesson-plans" element={<LessonPlanAdminPage />} />
             <Route path="annual-calendar" element={<AnnualCalendarAdminPage />} />
             <Route path="msw" element={<MSWAdminPage />} />
-            <Route path="magazines" element={<PlaceholderAdminPage title="Magazines & Publications" />} />
-            <Route path="students-council" element={<PlaceholderAdminPage title="Students Council" />} />
+            <Route path="magazines" element={<DocumentsListPage initialCategory="magazines" />} />
+            <Route path="iqac" element={<IQACAdminPage />} />
+            <Route path="student-services" element={<StudentServicesAdminPage />} />
+            <Route path="students-council" element={<StudentCouncilAdminPage />} />
             <Route path="users" element={<PlaceholderAdminPage title="User Access Management" />} />
           </Route>
         </Route>
@@ -226,8 +232,11 @@ export default function App() {
           <Route path="/documents" element={<DocumentsPage />} />
           <Route path="/nirf" element={<NIRFPage />} />
           <Route path="/naac" element={<NAACPage />} />
-          <Route path="/mandatory-disclosures" element={<MandatoryDisclosuresPage />} />`r`n          <Route path="/iqac/:section" element={<IQACPage />} />
+          <Route path="/mandatory-disclosures" element={<MandatoryDisclosuresPage />} />
+          <Route path="/iqac/:section" element={<IQACPage />} />
 
+          <Route path="/student-services" element={<StudentServicesPage />} />
+          <Route path="/student-services/:slug" element={<StudentServicesPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/un-sdgs" element={<UNSDGsPage />} />
           <Route path="/uba" element={<UBAPage />} />

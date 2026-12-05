@@ -27,7 +27,7 @@ export default function DocumentsPage() {
       if (snap.empty) return SEED_DOCUMENTS;
       const items = snap.docs.map((d) => ({ id: d.id, ...d.data() })) as DocumentItem[];
       const published = items.filter((i) => i.status === 'published' || !i.status);
-      return published.length > 0 ? published : SEED_DOCUMENTS;
+      return published;
     },
   });
 

@@ -2,7 +2,7 @@ import React from 'react';
 import { SEED_PLACED_STUDENTS } from '../data/seedData';
 import { Award, Briefcase, CheckCircle, TrendingUp } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../lib/firebase';
 
 interface PlacementRecord {
@@ -17,6 +17,7 @@ interface PlacementRecord {
 }
 
 export default function PlacementPage() {
+  const { data: placementContent } = useQuery({queryKey:['public-content-placement'],queryFn:async()=>{if(!isFirebaseConfigured)return null;const s=await getDoc(doc(db,'content','placement'));return s.exists()?s.data():null;}});
   const { data: placedStudents = SEED_PLACED_STUDENTS } = useQuery({
     queryKey: ['public-placements'],
     queryFn: async () => {
@@ -36,7 +37,7 @@ export default function PlacementPage() {
         };
       }) as PlacementRecord[];
       const published = items.filter((i) => i.status === 'published' || !i.status);
-      return published.length > 0 ? published : SEED_PLACED_STUDENTS;
+      return published;
     },
   });
   return (
@@ -45,7 +46,7 @@ export default function PlacementPage() {
         <div className="relative bg-gradient-to-r from-[#010B1C] via-[#051C42] to-[#010B1C] text-white rounded-3xl p-8 md:p-12 shadow-2xl space-y-3 border border-[#C9A227]/30 overflow-hidden">
           <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(0,61,165,0.4)_0%,transparent_60%)]" />
           <div className="relative text-xs uppercase font-bold text-[#E2C044] tracking-[0.2em]">Career Advancement Cell</div>
-          <h1 className="relative font-sans font-black text-3xl md:text-5xl text-white tracking-tight">Placements & Career Pathways</h1>
+          <h1 className="relative font-sans font-black text-3xl md:text-5xl text-white tracking-tight">{placementContent?.placementHeading || "Placements & Career Pathways"}</h1>
           <p className="relative text-neutral-200 text-sm md:text-base max-w-2xl font-medium">
             Over 75% five-year average placement rate across international NGOs, government flagship schemes, UN agencies, and social enterprises.
           </p>
@@ -57,8 +58,8 @@ export default function PlacementPage() {
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
           <div className="relative group bg-white p-8 rounded-3xl border border-neutral-200 shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_rgba(0,61,165,0.12)] hover:-translate-y-1.5 transition-all duration-300">
             <div className="absolute top-0 left-8 right-8 h-[2px] bg-[#C8102E] rounded-t-full opacity-80" />
-            <div className="font-sans font-black text-5xl text-[#C8102E] tracking-tight">75%</div>
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-700 mt-3">5-Year Average Placement Rate</div>
+            <div className="font-sans font-black text-5xl text-[#C8102E] tracking-tight">{placementContent?.placementRateText || "75%"}</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-neutral-700 mt-3">{placementContent?.placementRateText ? "Placement record" : "5-Year Average Placement Rate"}</div>
           </div>
           <div className="relative group bg-white p-8 rounded-3xl border border-neutral-200 shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_rgba(0,61,165,0.12)] hover:-translate-y-1.5 transition-all duration-300">
             <div className="absolute top-0 left-8 right-8 h-[2px] bg-[#003DA5] rounded-t-full opacity-80" />
@@ -67,8 +68,8 @@ export default function PlacementPage() {
           </div>
           <div className="relative group bg-white p-8 rounded-3xl border border-neutral-200 shadow-[0_10px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_40px_rgba(0,61,165,0.12)] hover:-translate-y-1.5 transition-all duration-300">
             <div className="absolute top-0 left-8 right-8 h-[2px] bg-[#C9A227] rounded-t-full opacity-80" />
-            <div className="font-sans font-black text-4xl text-[#B38B12] tracking-tight">Rs. 35,000</div>
-            <div className="text-xs font-bold uppercase tracking-wider text-neutral-700 mt-3">Average Monthly Package</div>
+            <div className="font-sans font-black text-4xl text-[#B38B12] tracking-tight">{placementContent?.averagePackageText || "Rs. 35,000"}</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-neutral-700 mt-3">{placementContent?.averagePackageText ? "Average package" : "Average Monthly Package"}</div>
           </div>
         </div>
       </section>
@@ -79,7 +80,7 @@ export default function PlacementPage() {
           <h2 className="font-sans font-extrabold text-2xl text-neutral-900 border-l-4 border-[#003DA5] pl-3 tracking-tight">
             Key Recruiters & Field Partners
           </h2>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-xs font-semibold text-neutral-700">
+          {placementContent?.topRecruitersText ? <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-xs font-semibold text-neutral-700">{String(placementContent.topRecruitersText).split(/[,;\n]+/).filter(x=>x.trim()).map((x,i)=><div key={i} className="p-4 bg-[#FAF9F7] rounded-xl border border-neutral-200 text-center">{x.trim()}</div>)}</div> : <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-xs font-semibold text-neutral-700">
             <div className="p-4 bg-[#FAF9F7] rounded-xl border border-neutral-200 text-center">Peace Channel</div>
             <div className="p-4 bg-[#FAF9F7] rounded-xl border border-neutral-200 text-center">Caritas India</div>
             <div className="p-4 bg-[#FAF9F7] rounded-xl border border-neutral-200 text-center">Catholic Relief Services</div>
@@ -88,10 +89,11 @@ export default function PlacementPage() {
             <div className="p-4 bg-[#FAF9F7] rounded-xl border border-neutral-200 text-center">Nagaland State AIDS Control Society</div>
             <div className="p-4 bg-[#FAF9F7] rounded-xl border border-neutral-200 text-center">Pratham Education Foundation</div>
             <div className="p-4 bg-[#FAF9F7] rounded-xl border border-neutral-200 text-center">Childline India</div>
-          </div>
+          </div>}
         </div>
       </section>
 
+      {(placementContent?.cellContactPerson || placementContent?.cellContactEmail) && <section className="max-w-[1440px] mx-auto px-4 md:px-8"><div className="bg-white border border-neutral-200 rounded-2xl p-6"><h2 className="font-bold mb-2">Placement cell contact</h2><p>{placementContent.cellContactPerson}</p>{placementContent.cellContactEmail && <a className="text-[#003DA5] underline" href={`mailto:${placementContent.cellContactEmail}`}>{placementContent.cellContactEmail}</a>}</div></section>}
       {/* Placed Trainees Grid */}
       <section className="max-w-[1440px] mx-auto px-4 md:px-8 space-y-6">
         <div className="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm space-y-6">

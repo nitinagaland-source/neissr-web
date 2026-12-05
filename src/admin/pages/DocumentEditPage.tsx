@@ -1,6 +1,6 @@
 import { DOCUMENT_ACCEPT, IMAGE_ACCEPT } from '../../lib/cloudinary';
 import React, { useEffect, useState } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -30,6 +30,7 @@ export default function DocumentEditPage() {
   const { id } = useParams<{ id: string }>();
   const isNew = !id || id === 'new';
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   const [saving, setSaving] = useState(false);
   const [loadingDoc, setLoadingDoc] = useState(!isNew);
 
@@ -45,7 +46,7 @@ export default function DocumentEditPage() {
     defaultValues: {
       title: '',
       slug: '',
-      category: 'prospectus',
+      category: params.get('category') === 'magazines' ? 'magazines' : 'prospectus',
       fileUrl: '',
       fileSize: '',
       description: '',

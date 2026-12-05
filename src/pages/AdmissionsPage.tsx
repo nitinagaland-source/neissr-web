@@ -1,3 +1,4 @@
+import DOMPurify from 'dompurify';
 import React, { useState } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -78,11 +79,14 @@ export default function AdmissionsPage() {
       <section className="max-w-[1440px] mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
         {/* Info Left */}
         <div className="space-y-6">
+          {admissionContent?.admissionNoticeHtml && <div className="bg-white rounded-3xl border border-neutral-200 p-6 prose max-w-none" dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(admissionContent.admissionNoticeHtml) }} />}
+          {admissionContent?.importantDates && <div className="bg-white rounded-3xl border border-neutral-200 p-6"><h2 className="font-bold mb-2">Important dates</h2><p className="text-sm whitespace-pre-line">{admissionContent.importantDates}</p></div>}
+          {typeof admissionContent?.applicationFormUrl === 'string' && /^https:\/\//i.test(admissionContent.applicationFormUrl) && <a className="inline-flex px-5 py-3 bg-[#003DA5] text-white rounded-xl font-semibold" href={admissionContent.applicationFormUrl} target="_blank" rel="noopener noreferrer">External application form</a>}
           <div className="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm space-y-4">
             <h2 className="font-serif text-2xl font-bold text-neutral-900 border-l-4 border-[#C8102E] pl-3">
               Eligibility Criteria
             </h2>
-            <div className="space-y-3 text-xs text-neutral-700">
+            {admissionContent?.eligibilitySummary ? <p className="text-sm text-neutral-700 whitespace-pre-line">{admissionContent.eligibilitySummary}</p> : <div className="space-y-3 text-xs text-neutral-700">
               <div className="p-3 bg-[#FAF9F7] rounded-xl border border-neutral-200">
                 <div className="font-bold text-[#C8102E]">Bachelor of Social Work (BSW)</div>
                 <p className="mt-1">Passed 10+2 / HSSLC or equivalent in any stream with minimum 45% aggregate marks from a recognized board.</p>
@@ -91,7 +95,7 @@ export default function AdmissionsPage() {
                 <div className="font-bold text-[#003DA5]">Master of Social Work (MSW)</div>
                 <p className="mt-1">Bachelor&apos;s degree (BA, BSc, BCom, BSW, BBA or equivalent) with minimum 45% aggregate marks from Nagaland University or any recognized university.</p>
               </div>
-            </div>
+            </div>}
           </div>
 
           <div className="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm space-y-4">

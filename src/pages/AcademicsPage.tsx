@@ -24,7 +24,7 @@ export default function AcademicsPage() {
         <div className="bg-[#003DA5] text-white rounded-3xl p-8 md:p-12 shadow-md">
           <h1 className="font-serif text-3xl md:text-5xl font-bold">{heading}</h1>
           <p className="text-neutral-200 text-sm md:text-base mt-2">
-            Professional Social Work Degrees Affiliated to Nagaland University & Recognized by UGC 2(f).
+            {academicsContent?.affiliationText || "Professional Social Work Degrees Affiliated to Nagaland University & Recognized by UGC 2(f)."}
           </p>
         </div>
       </section>

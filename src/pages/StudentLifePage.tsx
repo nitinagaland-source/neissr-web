@@ -1,12 +1,14 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
-import { collection, getDocs } from 'firebase/firestore';
+import { collection, getDocs, doc, getDoc } from 'firebase/firestore';
 import { db, isFirebaseConfigured } from '../lib/firebase';
 import { SEED_CLUBS, SEED_STUDENT_COUNCIL } from '../data/seedData';
 import { ArrowRight } from 'lucide-react';
 
 export default function StudentLifePage() {
+  const {data:council}=useQuery({queryKey:['public-student-council'],queryFn:async()=>{if(!isFirebaseConfigured)return null;const s=await getDoc(doc(db,'content','student-council'));return s.exists()?s.data():null;}});
+  const members: {name:string;role:string}[]=Array.isArray(council?.members)?council.members:SEED_STUDENT_COUNCIL;
   const { data: clubsList = SEED_CLUBS } = useQuery({
     queryKey: ['public-clubs'],
     queryFn: async () => {
@@ -15,7 +17,7 @@ export default function StudentLifePage() {
       if (snap.empty) return SEED_CLUBS;
       const items = snap.docs.map((d) => ({ id: d.id, ...d.data() })) as any[];
       const published = items.filter((i) => i.status === 'published' || !i.status);
-      return published.length > 0 ? published : SEED_CLUBS;
+      return published;
     },
   });
 
@@ -63,10 +65,10 @@ export default function StudentLifePage() {
       <section className="max-w-[1440px] mx-auto px-4 md:px-8 space-y-6">
         <div className="bg-white p-8 rounded-3xl border border-neutral-200 shadow-sm space-y-6">
           <h2 className="font-serif text-2xl font-bold text-neutral-900 border-l-4 border-[#003DA5] pl-3">
-            NEISSR Student Council 2025-26
+            {council?.heading || "NEISSR Student Council 2025-26"}
           </h2>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4 text-xs">
-            {SEED_STUDENT_COUNCIL.map((mem, idx) => (
+            {members.map((mem, idx) => (
               <div key={idx} className="p-3 bg-[#FAF9F7] rounded-xl border border-neutral-200 space-y-1 text-center">
                 <div className="text-[10px] font-bold text-[#C8102E] uppercase">{mem.role}</div>
                 <div className="font-semibold text-neutral-900">{mem.name}</div>

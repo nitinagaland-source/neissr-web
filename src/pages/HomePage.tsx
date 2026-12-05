@@ -38,9 +38,11 @@ interface HeroCarouselProps {
   images: string[];
   intervalMs: number;
   headline: string;
+  primaryCtaText?: string;
+  primaryCtaLink?: string;
 }
 
-function HeroCarousel({ images, intervalMs, headline }: HeroCarouselProps) {
+function HeroCarousel({ images, intervalMs, headline, primaryCtaText, primaryCtaLink }: HeroCarouselProps) {
   const [current, setCurrent] = useState(0);
   const validImages = images.filter(Boolean);
 
@@ -95,10 +97,10 @@ function HeroCarousel({ images, intervalMs, headline }: HeroCarouselProps) {
               Apply Now <ArrowRight className="w-5 h-5" />
             </Link>
             <Link
-              to="/academics"
+              to={primaryCtaLink && /^(\/(?!\/)|https:\/\/)/i.test(primaryCtaLink) ? primaryCtaLink : "/academics"}
               className="inline-flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white border-2 border-white/60 backdrop-blur-md px-8 py-4 rounded-full font-semibold text-base transition-all hover:scale-105"
             >
-              Explore Programmes
+              {primaryCtaText || "Explore Programmes"}
             </Link>
           </div>
         </motion.div>
@@ -159,7 +161,7 @@ export default function HomePage() {
       if (snap.empty) return SEED_NEWS;
       const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       const published = items.filter((i: any) => i.status === 'published' || !i.status);
-      return published.length > 0 ? published : SEED_NEWS;
+      return published;
     },
   });
 
@@ -172,7 +174,7 @@ export default function HomePage() {
       if (snap.empty) return SEED_EVENTS;
       const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       const published = items.filter((i: any) => i.status === 'published' || !i.status);
-      return published.length > 0 ? published : SEED_EVENTS;
+      return published;
     },
   });
 
@@ -185,7 +187,7 @@ export default function HomePage() {
       if (snap.empty) return SEED_DOCUMENTS;
       const items = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
       const published = items.filter((i: any) => i.status === 'published' || !i.status);
-      return published.length > 0 ? published : SEED_DOCUMENTS;
+      return published;
     },
   });
 
@@ -231,6 +233,8 @@ export default function HomePage() {
         }
         intervalMs={((homeContent as any)?.heroIntervalSeconds || 5) * 1000}
         headline={homeContent?.heroHeadline || 'Shaping social change through education, peace, and service.'}
+        primaryCtaText={homeContent?.primaryCtaText}
+        primaryCtaLink={homeContent?.primaryCtaLink}
       />
 
               {/* SECTION 2 - TRUST / STATS STRIP */}
@@ -292,6 +296,7 @@ export default function HomePage() {
           </div>
         </section>
 
+        {(homeContent?.studentsEnrolled || homeContent?.alumniNetwork || homeContent?.placementRate) && <section className="bg-white border-b border-neutral-200"><div className="max-w-[1440px] mx-auto px-4 md:px-8 py-5 grid grid-cols-3 gap-3 text-center">{[["Students enrolled",homeContent.studentsEnrolled],["Alumni network",homeContent.alumniNetwork],["Placement rate",homeContent.placementRate]].filter(([,v])=>v).map(([label,value])=><div key={String(label)}><div className="font-serif font-bold text-xl md:text-2xl text-[#003366]">{String(value)}</div><div className="text-xs text-neutral-600">{String(label)}</div></div>)}</div></section>}
         {/* SECTION 3 — ABOUT PREVIEW (Alternating Layout) */}
       <section className="py-20 bg-[#FAF9F7]">
         <div className="max-w-[1440px] mx-auto px-4 md:px-8">

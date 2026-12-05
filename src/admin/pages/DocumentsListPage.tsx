@@ -24,10 +24,10 @@ interface DocumentRecord {
   status: string;
 }
 
-export default function DocumentsListPage() {
+export default function DocumentsListPage({ initialCategory = 'all' }: { initialCategory?: string } = {}) {
   const navigate = useNavigate();
   const [search, setSearch] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('all');
+  const [selectedCategory, setSelectedCategory] = useState(initialCategory);
   const [currentPage, setCurrentPage] = useState(1);
   const [archiveDocItem, setArchiveDocItem] = useState<DocumentRecord | null>(null);
   const [archiving, setArchiving] = useState(false);
@@ -189,7 +189,7 @@ export default function DocumentsListPage() {
         </div>
 
         <Link
-          to="/admin/documents/new"
+          to={initialCategory === 'magazines' ? '/admin/documents/new?category=magazines' : '/admin/documents/new'}
           className="inline-flex items-center gap-2 bg-[#C8102E] hover:bg-[#9A0C24] text-white text-xs font-bold px-4 py-2.5 rounded-xl shadow-sm transition-all shrink-0"
         >
           <Plus className="w-4 h-4" /> Upload Document
